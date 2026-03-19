@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discord Services | Victor's Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="animated-logo.gif" type="gif">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88; /* Neon Green */
+            --secondary: #ff0080; /* Neon Pink */
+            --discord: #5865F2;
+            --bg-dark: #050505;
+            --card-bg: rgba(15, 15, 15, 0.95);
+            --border: rgba(0, 255, 136, 0.1);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px 5%;
+        }
+
+        .back-nav { padding: 20px 0; }
+        .back-link {
+            color: var(--primary) !important;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron';
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            margin: 0;
+        }
+
+        .header p {
+            color: var(--primary);
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+        }
+
+        /* Grid Layout for the 3 Services */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            transition: 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.05);
+        }
+
+        /* Top Accent Bar */
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .service-card h2 {
+            font-family: 'Orbitron';
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .description {
+            font-size: 0.85rem;
+            color: #888;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .section-label {
+            font-family: 'Orbitron';
+            font-size: 0.7rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 25px 0;
+            flex-grow: 1;
+        }
+
+        .options-list li {
+            font-size: 0.9rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #ccc;
+        }
+
+        .options-list li i { color: var(--secondary); font-size: 0.8rem; }
+
+        .note-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 20px;
+            border-left: 2px solid var(--secondary);
+        }
+
+        .ticket-btn {
+            background: var(--discord);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Orbitron';
+            font-weight: bold;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .ticket-btn:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.3);
+        }
+
+        /* Payment Footer */
+        .payment-footer {
+            margin-top: 80px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 40px;
+        }
+
+        .method-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .method-item { font-family: 'Orbitron'; font-size: 0.6rem; color: #444; }
+        .method-item i { display: block; font-size: 1.5rem; margin-bottom: 5px; color: #888; }
+
+        .method-item i { color: var(--primary); font-size: 1.8rem; }
+
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-link"><i class="fas fa-chevron-left"></i> Back to MAIN Store</a>
+    </div>
+
+    <div class="header">
+        <h1>DISCORD SERVICES</h1>
+        <p>PREMIUM ACCOUNTS & BOOSTING SOLUTIONS</p>
+    </div>
+
+    <div class="services-grid">
+        
+        <div class="service-card">
+            <h2>NITRO IDs</h2>
+            <p class="description">Active Nitro subscriptions with full account security. Secure access provided for every purchase.</p>
+            
+            <span class="section-label">Available Durations</span>
+            <ul class="options-list">
+                <li><i class="fas fa-bolt"></i> 1 Month Nitro ID</li>
+                <li><i class="fas fa-bolt"></i> 2 Months Nitro ID</li>
+                <li><i class="fas fa-bolt"></i> 3 Months Nitro ID</li>
+                <li><i class="fas fa-bolt"></i> 4 Months Nitro ID</li>
+            </ul>
+
+            <span class="section-label">Account Features</span>
+            <ul class="options-list">
+                <li><i class="fas fa-check"></i> Includes 2 Server Boosts</li>
+                <li><i class="fas fa-shield-alt"></i> Fully Securable</li>
+                <li><i class="fas fa-shipping-fast"></i> Instant Delivery</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>Note:</strong> Only deal with the server owner or authorized staff.
+            </div>
+            
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn">📩 OPEN TICKET</a>
+        </div>
+
+        <div class="service-card">
+            <h2>BOOST SERVICE</h2>
+            <p class="description">High-quality Discord server boosts with reliable delivery and full warranty support.</p>
+            
+            <span class="section-label">Package Options</span>
+            <ul class="options-list">
+                <li><i class="fas fa-gem"></i> 14x Server Boosts</li>
+                <li><i class="fas fa-gem"></i> 30x Server Boosts</li>
+            </ul>
+
+            <span class="section-label">Service Warranty</span>
+            <ul class="options-list">
+                <li><i class="fas fa-clock"></i> 1–2 Months Warranty</li>
+                <li><i class="fas fa-check"></i> Reliable & Stable Boosts</li>
+                <li><i class="fas fa-headset"></i> Support Through Tickets</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>Important:</strong> Deal only with authorized staff to avoid scams.
+            </div>
+            
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn">📩 OPEN TICKET</a>
+        </div>
+
+        <div class="service-card">
+            <h2>AGED ACCOUNTS</h2>
+            <p class="description">High-quality aged accounts from various creation years for maximum trust and authority.</p>
+            
+            <span class="section-label">Creation Years</span>
+            <ul class="options-list" style="display: grid; grid-template-columns: 1fr 1fr;">
+                <li><i class="fas fa-calendar-alt"></i> 2024</li>
+                <li><i class="fas fa-calendar-alt"></i> 2021</li>
+                <li><i class="fas fa-calendar-alt"></i> 2023</li>
+                <li><i class="fas fa-calendar-alt"></i> 2020</li>
+                <li><i class="fas fa-calendar-alt"></i> 2022</li>
+                <li><i class="fas fa-calendar-alt"></i> 2015-19</li>
+            </ul>
+
+            <span class="section-label">Security Details</span>
+            <ul class="options-list">
+                <li><i class="fas fa-user-lock"></i> Proper Access Provided</li>
+                <li><i class="fas fa-shield-virus"></i> Clean & Secure Accounts</li>
+                <li><i class="fas fa-bolt"></i> Fast Delivery</li>
+            </ul>
+
+            <div class="note-box">
+                <strong>Security:</strong> All accounts can be fully secured by the buyer after purchase.
+            </div>
+            
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn">📩 OPEN TICKET</a>
+        </div>
+
+    </div>
+
+    <div class="payment-footer">
+        <div class="method-wrap">
+            <div class="method-item"><i class="fab fa-bitcoin"></i>Crypto</div>
+            <div class="method-item"><i class="fas fa-wallet"></i>Binance</div>
+            <div class="method-item"><i class="fas fa-mobile-alt"></i>UPI / Paytm</div>
+            <div class="method-item"><i class="fas fa-gift"></i>Gift Card</div>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.7rem; color: #333;">&copy; 2026 Victor's Store. All rights reserved.</p>
+    </div>
+
+</body>
+</html>

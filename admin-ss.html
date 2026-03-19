@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Ingame SS | Victor's Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="animated-logo.gif" type="gif">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff0080;
+            --bg-dark: #050505;
+            --card-bg: rgba(15, 15, 15, 0.95);
+            --border: rgba(0, 255, 136, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px 5%;
+        }
+
+        .back-nav { padding: 20px 0; }
+        .back-link {
+            color: var(--primary) !important;
+            text-decoration: none;
+            font-family: 'Orbitron';
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .shop-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.05);
+        }
+
+        /* --- COOL ANIMATION SECTION --- */
+        .upload-section {
+            text-align: center;
+            padding: 40px 0;
+            border: 1px dashed rgba(0, 255, 136, 0.3);
+            border-radius: 15px;
+            background: rgba(0, 255, 136, 0.02);
+            margin-top: 40px;
+        }
+
+        .pulse-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; text-shadow: 0 0 0px var(--primary); }
+            50% { transform: scale(1.1); opacity: 0.7; text-shadow: 0 0 20px var(--primary); }
+            100% { transform: scale(1); opacity: 1; text-shadow: 0 0 0px var(--primary); }
+        }
+
+        .loading-bar-container {
+            width: 300px;
+            height: 4px;
+            background: #111;
+            margin: 20px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-bar-fill {
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            position: absolute;
+            animation: loading 3s infinite ease-in-out;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            50% { left: 0%; }
+            100% { left: 100%; }
+        }
+
+        .upload-text {
+            font-family: 'Orbitron';
+            letter-spacing: 5px;
+            font-size: 1.2rem;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        .upload-subtext {
+            color: #555;
+            font-size: 0.75rem;
+            margin-top: 10px;
+            font-family: 'Orbitron';
+        }
+        /* --- END ANIMATION SECTION --- */
+
+    </style>
+</head>
+<body>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-link"><i class="fas fa-chevron-left"></i> Return to Main Store</a>
+    </div>
+
+    <section class="shop-container">
+        <div style="text-align: center; margin-bottom: 50px;">
+            <h1 style="font-family: 'Orbitron'; font-size: 2.5rem; letter-spacing: 3px;">ADMIN INGAME SCREENSHOT</h1>
+            <p style="color: var(--primary); letter-spacing: 5px; font-size: 0.75rem;">All the Leaks provided by Victor Walker</p>
+        </div>
+
+
+        <div class="upload-section">
+            <div class="pulse-icon">
+                <i class="fas fa-database"></i>
+            </div>
+            <div class="upload-text">Uploading Soon</div>
+            <div class="loading-bar-container">
+                <div class="loading-bar-fill"></div>
+            </div>
+           
+        </div>
+
+    </section>
+
+</body>
+</html>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand RP IDs | Victor's Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="animated-logo.gif" type="gif">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff0080;
+            --discord: #5865F2;
+            --bg-dark: #050505;
+            --card-bg: rgba(15, 15, 15, 0.95);
+            --border: rgba(0, 255, 136, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px 5%;
+        }
+
+        .back-nav { padding: 20px 0; }
+        .back-link {
+            color: var(--primary) !important;
+            text-decoration: none;
+            font-family: 'Orbitron';
+            font-weight: bold;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron';
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            color: var(--primary);
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .account-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.4s;
+        }
+
+        .account-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--secondary);
+            box-shadow: 0 10px 30px rgba(255, 0, 128, 0.1);
+        }
+
+        /* Server Badge */
+        .server-badge {
+            position: absolute;
+            top: 20px;
+            right: -35px;
+            background: var(--secondary);
+            color: white;
+            padding: 5px 40px;
+            font-family: 'Orbitron';
+            font-size: 0.7rem;
+            transform: rotate(45deg);
+            box-shadow: 0 0 10px rgba(255, 0, 128, 0.5);
+        }
+
+        .id-title {
+            font-family: 'Orbitron';
+            color: var(--primary);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 25px;
+        }
+
+        .feature-list li {
+            font-size: 0.85rem;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            color: #ccc;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .feature-list li span { color: #fff; font-weight: 600; }
+        .feature-list li i { color: var(--primary); margin-right: 8px; }
+
+        .game-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-size: 0.65rem;
+            font-family: 'Orbitron';
+            color: var(--secondary);
+            border: 1px solid rgba(255, 0, 128, 0.2);
+        }
+
+        .ticket-btn {
+            display: block;
+            text-align: center;
+            background: var(--discord);
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Orbitron';
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .ticket-btn:hover { filter: brightness(1.2); }
+
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .live-status {
+            font-size: 0.6rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* Payment Footer */
+        .payment-footer {
+            margin-top: 80px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 40px;
+        }
+
+        .method-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .method-item { font-family: 'Orbitron'; font-size: 0.6rem; color: #444; }
+        .method-item i { display: block; font-size: 1.5rem; margin-bottom: 5px; color: #888; }
+
+        .method-item i { color: var(--primary); font-size: 1.8rem; }
+
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> BACK TO MAIN STORE</a>
+    </div>
+
+    <div class="header">
+        <h1>Grand RP IDs</h1>
+        <p>ACCOUNTS</p>
+    </div>
+
+    <div class="grid">
+        <div class="account-card">
+            <div class="server-badge">EN3</div>
+            <span class="live-status">● FOR SALE</span>
+            <div class="id-title"><i class="fas fa-id-card"></i> ID: 40k Range</div>
+            <ul class="feature-list">
+                <li><span><i class="fas fa-wallet"></i> Cash</span> <span>2 Million+</span></li>
+                <li><span><i class="fas fa-at"></i> Account</span> <span>Original Forum</span></li>
+                <li><span><i class="fas fa-desktop"></i> Platforms</span> <span>Steam + Rockstar</span></li>
+            </ul>
+            <div class="game-tags">
+                <span class="tag">RUST</span>
+                <span class="tag">TRUCK SIM</span>
+                <span class="tag">ORIGINAL MAIL</span>
+            </div>
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn">OPEN TICKET</a>
+        </div>
+
+        <div class="account-card">
+            <div class="server-badge">EN3</div>
+            <span class="live-status">● FOR SALE</span>
+            <div class="id-title"><i class="fas fa-id-card"></i> ID: Below 130k</div>
+            <ul class="feature-list">
+                <li><span><i class="fas fa-star"></i> Level</span> <span>35+</span></li>
+                <li><span><i class="fas fa-car"></i> Vehicles</span> <span>8+ (Supra Incl.)</span></li>
+                <li><span><i class="fas fa-shield-alt"></i> History</span> <span>Clean (0 Bans)</span></li>
+            </ul>
+            <div class="game-tags">
+                <span class="tag">WINGS</span>
+                <span class="tag">GC CLOTHES</span>
+                <span class="tag">RDR 2</span>
+            </div>
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn">OPEN TICKET</a>
+        </div>
+
+        <div class="account-card">
+            <div class="server-badge" style="background: var(--primary); color: #000;">EN2</div>
+            <span class="live-status">● HIGH VALUE</span>
+            <div class="id-title"><i class="fas fa-crown"></i> ELITE ACCOUNT</div>
+            <ul class="feature-list">
+                <li><span><i class="fas fa-star"></i> Level</span> <span>48</span></li>
+                <li><span><i class="fas fa-box-open"></i> Inventory</span> <span>100M+ Items</span></li>
+                <li><span><i class="fas fa-fist-raised"></i> Skills</span> <span>8 Max Skills</span></li>
+            </ul>
+            <div class="game-tags">
+                <span class="tag">10 POWER ARMOR</span>
+                <span class="tag">GC GLOVES</span>
+                <span class="tag">STEAM + DC</span>
+            </div>
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn">OPEN TICKET</a>
+        </div>
+
+        <div class="account-card">
+            <div class="server-badge" style="background: var(--primary); color: #000;">EN2</div>
+            <span class="live-status">● FOR SALE</span>
+            <div class="id-title"><i class="fas fa-id-card"></i> ID: Level 20+</div>
+            <ul class="feature-list">
+                <li><span><i class="fas fa-car"></i> Vehicles</span> <span>10 (P1 Incl.)</span></li>
+                <li><span><i class="fas fa-coins"></i> Currency</span> <span>50 GC</span></li>
+                <li><span><i class="fas fa-shield-alt"></i> History</span> <span>Clean</span></li>
+            </ul>
+            <div class="game-tags">
+                <span class="tag">P1 HYPERCAR</span>
+                <span class="tag">GC CLOTHES</span>
+                <span class="tag">SOCIAL CLUB</span>
+            </div>
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn">OPEN TICKET</a>
+        </div>
+    </div>
+   <div class="payment-footer">
+        <div class="method-wrap">
+            <div class="method-item"><i class="fab fa-bitcoin"></i>Crypto</div>
+            <div class="method-item"><i class="fas fa-wallet"></i>Binance</div>
+            <div class="method-item"><i class="fas fa-mobile-alt"></i>UPI / Paytm</div>
+            <div class="method-item"><i class="fas fa-gift"></i>Gift Card</div>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.7rem; color: #333;">&copy; 2026 Victor's Store. All rights reserved..</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GTA 5 Accounts | Victor's Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="animated-logo.gif" type="gif">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff0080;
+            --discord: #5865F2;
+            --bg-dark: #050505;
+            --card-bg: rgba(15, 15, 15, 0.95);
+            --border: rgba(0, 255, 136, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px 5%;
+        }
+
+        .back-nav { padding: 20px 0; }
+        .back-link {
+            color: var(--primary) !important;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        
+        .back-link:hover { text-shadow: 0 0 10px var(--primary); }
+
+        .shop-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 60px;
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.05);
+        }
+
+        .shop-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .shop-header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            margin: 0;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+
+        .shop-header p {
+            color: var(--primary);
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            margin-top: 10px;
+        }
+
+        /* Accounts Grid */
+        .accounts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .account-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            transition: 0.3s;
+        }
+
+        .account-card:hover {
+            border-color: var(--secondary);
+        }
+
+        .account-card h2 {
+            font-family: 'Orbitron';
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .epic-color { color: #fff; } /* Epic is usually white/silver */
+        .steam-color { color: #1b2838; } /* Steam Blueish */
+
+        .feature-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 30px;
+        }
+
+        .feature-list li {
+            padding: 10px 0;
+            font-size: 0.85rem;
+            color: #bbb;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+
+        .feature-list li i { color: var(--primary); font-size: 0.9rem; }
+
+        .warning-box {
+            background: rgba(255, 0, 128, 0.05);
+            border-left: 3px solid var(--secondary);
+            padding: 15px;
+            font-size: 0.75rem;
+            color: #888;
+            margin-top: 20px;
+            line-height: 1.5;
+        }
+
+        .discord-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: var(--discord);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            border-radius: 10px;
+            font-family: 'Orbitron';
+            font-weight: 900;
+            font-size: 0.8rem;
+            margin-top: 25px;
+            transition: 0.4s;
+        }
+
+        .discord-btn:hover {
+            filter: brightness(1.2);
+            transform: translateY(-3px);
+        }
+
+      
+        /* Payment Footer */
+        .payment-footer {
+            margin-top: 80px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 40px;
+        }
+
+        .method-wrap {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .method-item { font-family: 'Orbitron'; font-size: 0.6rem; color: #444; }
+        .method-item i { display: block; font-size: 1.5rem; margin-bottom: 5px; color: #888; }
+
+          .method-item i { color: var(--primary); font-size: 1.8rem; }
+
+        @media (max-width: 768px) {
+            .services-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-link"><i class="fas fa-chevron-left"></i> Return to Main Store</a>
+    </div>
+
+    <section class="shop-container">
+        <div class="shop-header">
+            <h1>GTA 5 ACCOUNTS</h1>
+            <p>FRESH • SECURE • READY TO PLAY</p>
+        </div>
+
+        <div class="accounts-grid">
+            
+            <div class="account-card">
+                <h2><i class="fab fa-dyalog"></i> Gta 5 Epic Game</h2>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-double"></i> Fresh Created Accounts</li>
+                    <li><i class="fas fa-shield-alt"></i> Secure & Reliable Access</li>
+                    <li><i class="fas fa-balance-scale"></i> Following Legal Policies</li>
+                    <li><i class="fas fa-user-shield"></i> Safe Transactions Only</li>
+                </ul>
+                <div class="warning-box">
+                    <strong>IMPORTANT:</strong> Follow all server rules. Any misuse, reselling scams, or breaking policies will result in action.
+                </div>
+                <a href="https://discord.gg/hG6jnWSCtc" class="discord-btn">
+                    <i class="fab fa-discord"></i> OPEN TICKET TO BUY
+                </a>
+            </div>
+
+            <div class="account-card">
+                <h2><i class="fab fa-steam"></i> Gta 5 Steam</h2>
+                <ul class="feature-list">
+                    <li><i class="fas fa-check-double"></i> Fresh Steam Accounts</li>
+                    <li><i class="fas fa-shield-alt"></i> Full Email Access</li>
+                    <li><i class="fas fa-balance-scale"></i> Secure & Managed Guidelines</li>
+                    <li><i class="fas fa-bolt"></i> Safe & Fast Delivery</li>
+                </ul>
+                <div class="warning-box">
+                    <strong>IMPORTANT:</strong> Follow all server rules. Any misuse, reselling scams, or breaking policies will result in action.
+                </div>
+                <a href="https://discord.gg/hG6jnWSCtc" class="discord-btn">
+                    <i class="fab fa-discord"></i> OPEN TICKET TO BUY
+                </a>
+            </div>
+
+        </div>
+         <div class="payment-footer">
+        <div class="method-wrap">
+            <div class="method-item"><i class="fab fa-bitcoin"></i>Crypto</div>
+            <div class="method-item"><i class="fas fa-wallet"></i>Binance</div>
+            <div class="method-item"><i class="fas fa-mobile-alt"></i>UPI / Paytm</div>
+            <div class="method-item"><i class="fas fa-gift"></i>Gift Card</div>
+        </div>
+        <p style="margin-top: 30px; font-size: 0.7rem; color: #333;">&copy; 2026 Victor's Store. All rights reserved..</p>
+    </div>
+
+</body>
+
+</html>
+

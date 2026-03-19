@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor Cheats | Victor's Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+         <link rel="icon" href="animated-logo.gif" type="gif">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff0080;
+            --discord: #5865F2;
+            --bg: #050505;
+            --card-bg: #0c0c0c;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 5%;
+        }
+
+        .back-nav { margin-bottom: 40px; }
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Orbitron';
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron';
+            font-size: 3rem;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Global Currency Toggle */
+        .global-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+        }
+
+        .tgl-btn {
+            background: transparent;
+            border: 1px solid #333;
+            color: #666;
+            padding: 10px 30px;
+            font-family: 'Orbitron';
+            cursor: pointer;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .tgl-btn.active {
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 0 15px rgba(0, 255, 136, 0.2);
+        }
+
+        /* Grid Layout */
+        .cheats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .cheat-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 20px;
+            padding: 40px 30px;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cheat-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .cheat-card h2 {
+            font-family: 'Orbitron';
+            color: #fff;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--primary);
+            padding-bottom: 10px;
+            display: inline-block;
+        }
+
+        .features {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+            flex-grow: 1;
+        }
+
+        .features li {
+            font-size: 0.85rem;
+            color: #aaa;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features li i { color: var(--primary); font-size: 0.7rem; }
+
+        .price-display {
+            background: rgba(0,0,0,0.3);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .price-row strong { color: var(--primary); }
+
+        .ticket-btn {
+            background: var(--discord);
+            color: white;
+            text-decoration: none;
+            padding: 15px;
+            text-align: center;
+            border-radius: 8px;
+            font-family: 'Orbitron';
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .ticket-btn:hover { filter: brightness(1.2); transform: scale(1.02); }
+
+        /* Unified Payment Footer */
+        .payment-section {
+            margin-top: 100px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 50px;
+        }
+
+        .method-list {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 25px;
+        }
+
+        .method {
+            color: #666;
+            font-family: 'Orbitron';
+            font-size: 0.7rem;
+        }
+
+        .method i {
+            display: block;
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> RETURN TO MAIN STORE</a>
+    </div>
+
+    <div class="header">
+        <h1>VICTOR CHEATS</h1>
+        <p style="color: #444; letter-spacing: 5px;">UNDETECTED • SECURE • PRIVATE</p>
+    </div>
+
+    <div class="global-toggle">
+        <button class="tgl-btn active" id="btn-inr" onclick="setCurrency('inr')">INR PRICES</button>
+        <button class="tgl-btn" id="btn-usd" onclick="setCurrency('usd')">USD PRICES</button>
+    </div>
+
+    <div class="cheats-grid">
+        <div class="cheat-card">
+            <h2>1337 RAGE MP</h2>
+            <ul class="features">
+                <li><i class="fas fa-microchip"></i> Private RAGE:MP Modification</li>
+                <li><i class="fas fa-ban"></i> ENHANCED is NOT supported</li>
+                <li><i class="fas fa-shield-virus"></i> Easy Anti-Cheat: Undetected</li>
+                <li><i class="fas fa-user-secret"></i> GTA5RP Anti-Cheat: Undetected</li>
+            </ul>
+            <div class="price-display">
+                <div class="inr-price">
+                    <div class="price-row"><span>30 Days</span> <strong class="inr">Make Ticket</strong></div>
+                    <div class="price-row"><span>7 Days</span> <strong class="inr">Make Ticket</strong></div>
+                </div>
+                <div class="usd-price" style="display:none;">
+                    <div class="price-row"><span>30 Days</span> <strong class="usd">Make Ticket</strong></div>
+                    <div class="price-row"><span>7 Days</span> <strong class="usd">Make Ticket</strong></div>
+                </div>
+            </div>
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn"><i class="fab fa-discord"></i> OPEN TICKET</a>
+        </div>
+
+        <div class="cheat-card">
+            <h2>TRIGGER BOT</h2>
+            <ul class="features">
+                <li><i class="fas fa-broom"></i> Automatic Cleaner Included</li>
+                <li><i class="fas fa-sliders"></i> Adjustable Delay Settings</li>
+                <li><i class="fas fa-keyboard"></i> Custom Key Bindings</li>
+                <li><i class="fas fa-bolt"></i> Smooth UI & Lag Free</li>
+                <li><i class="fas fa-shield-virus"></i> EAC & GTA5RP Undetected</li>
+            </ul>
+            <div class="price-display">
+                <div class="inr-price">
+                    <div class="price-row"><span>30 Days</span> <strong class="inr">Make Ticket</strong></div>
+                    <div class="price-row"><span>7 Days</span> <strong class="inr">Make Ticket</strong></div>
+                </div>
+                <div class="usd-price" style="display:none;">
+                    <div class="price-row"><span>30 Days</span> <strong class="usd">Make Ticket</strong></div>
+                    <div class="price-row"><span>7 Days</span> <strong class="usd">Make Ticket</strong></div>
+                </div>
+            </div>
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn"><i class="fab fa-discord"></i> OPEN TICKET</a>
+        </div>
+
+        <div class="cheat-card">
+            <h2>VANISH BOT</h2>
+            <ul class="features">
+                <li><i class="fas fa-ghost"></i> Elite Vanish Trigger System</li>
+                <li><i class="fas fa-broom"></i> Automatic Cleaner</li>
+                <li><i class="fas fa-keyboard"></i> Easy to use Interface</li>
+                <li><i class="fas fa-shield-virus"></i> Easy Anti-Cheat: Undetected</li>
+                <li><i class="fas fa-gauge-high"></i> Optimized Performance</li>
+            </ul>
+            <div class="price-display">
+                <div class="inr-price">
+                    <div class="price-row"><span>30 Days</span> <strong class="inr">Make Ticket</strong></div>
+                    <div class="price-row"><span>7 Days</span> <strong class="inr">Make Ticket</strong></div>
+                </div>
+                <div class="usd-price" style="display:none;">
+                    <div class="price-row"><span>30 Days</span> <strong class="usd">Make Ticket</strong></div>
+                    <div class="price-row"><span>7 Days</span> <strong class="usd">Make Ticket</strong></div>
+                </div>
+            </div>
+            <a href="https://discord.gg/hG6jnWSCtc" class="ticket-btn"><i class="fab fa-discord"></i> OPEN TICKET</a>
+        </div>
+    </div>
+
+    <div class="payment-section">
+ 
+        <div class="method-list">
+            <div class="method"><i class="fab fa-bitcoin"></i>CRYPTO</div>
+            <div class="method"><i class="fas fa-wallet"></i>BINANCE</div>
+            <div class="method"><i class="fas fa-mobile-alt"></i>UPI / PAYTM</div>
+            <div class="method"><i class="fas fa-gift"></i>GIFT CARDS</div>
+        </div>
+        <p style="margin-top: 40px; font-size: 0.7rem; color: #333; font-family: 'Orbitron';">
+        &copy; 2026 Victor's Store. All rights reserved.
+    
+   </p>
+    </div>
+
+
+    <script>
+        function setCurrency(curr) {
+            const inrGroups = document.querySelectorAll('.inr-price');
+            const usdGroups = document.querySelectorAll('.usd-price');
+            const btnInr = document.getElementById('btn-inr');
+            const btnUsd = document.getElementById('btn-usd');
+
+            if(curr === 'inr') {
+                inrGroups.forEach(g => g.style.display = 'block');
+                usdGroups.forEach(g => g.style.display = 'none');
+                btnInr.classList.add('active');
+                btnUsd.classList.remove('active');
+            } else {
+                inrGroups.forEach(g => g.style.display = 'none');
+                usdGroups.forEach(g => g.style.display = 'block');
+                btnUsd.classList.add('active');
+                btnInr.classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>

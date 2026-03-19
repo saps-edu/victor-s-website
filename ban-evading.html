@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ban Evading | Victor's Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+         <link rel="icon" href="animated-logo.gif" type="gif">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff0080;
+            --discord: #5865F2;
+            --bg: #050505;
+            --card-bg: rgba(15, 15, 15, 0.95);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 40px 5%;
+        }
+
+        .back-nav { margin-bottom: 30px; }
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Orbitron';
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .back-link:hover { text-shadow: 0 0 10px var(--primary); }
+
+        /* Stealth Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron';
+            font-size: 3rem;
+            letter-spacing: 5px;
+            background: linear-gradient(to bottom, #fff, #555);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin: 0;
+        }
+
+        .header p {
+            color: var(--primary);
+            font-size: 0.7rem;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+
+        /* Main Container */
+        .evade-card {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            border-radius: 20px;
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 50px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.5);
+        }
+
+        .process-info h3 {
+            font-family: 'Orbitron';
+            color: var(--primary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .process-box {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 10px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .process-text {
+            color: #ccc;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Pricing UI */
+        .price-panel {
+            background: #0a0a0a;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(255,255,255,0.05);
+            position: sticky;
+            top: 20px;
+        }
+
+        .currency-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: 1px solid #333;
+            color: #666;
+            padding: 8px;
+            cursor: pointer;
+            font-family: 'Orbitron';
+            font-size: 0.7rem;
+            transition: 0.3s;
+            border-radius: 4px;
+        }
+
+        .tab-btn.active {
+            border-color: var(--secondary);
+            color: var(--secondary);
+            box-shadow: 0 0 10px rgba(255, 0, 128, 0.2);
+        }
+
+        .price-section-label {
+            font-family: 'Orbitron';
+            font-size: 0.65rem;
+            color: #555;
+            margin: 15px 0 5px 0;
+            text-transform: uppercase;
+        }
+
+        .price-line {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+            font-size: 0.85rem;
+            color: #fff;
+        }
+
+        .price-line strong { color: var(--primary); }
+
+        /* Discord Button */
+        .discord-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--discord);
+            color: white;
+            text-decoration: none;
+            padding: 18px;
+            border-radius: 10px;
+            font-family: 'Orbitron';
+            font-weight: 700;
+            margin-top: 30px;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.3);
+        }
+
+        .discord-btn:hover {
+            filter: brightness(1.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(88, 101, 242, 0.5);
+        }
+
+        /* Payment Icons Footer */
+        .payment-footer {
+            margin-top: 60px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            padding-top: 40px;
+        }
+
+        .methods {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .methods div {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Orbitron';
+            font-size: 0.6rem;
+            color: #444;
+        }
+
+        .methods i { color: var(--primary); font-size: 1.8rem; }
+
+        @media (max-width: 900px) {
+            .evade-card { grid-template-columns: 1fr; }
+            .price-panel { position: static; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="back-nav">
+        <a href="index.html" class="back-link"><i class="fas fa-chevron-left"></i> RETURN TO MAIN STORE</a>
+    </div>
+
+    <div class="header">
+        <h1>BAN EVADING</h1>
+        <p>In-Game & Forum Stealth Systems</p>
+    </div>
+
+    <section class="evade-card">
+        <div class="process-info">
+            
+            <div class="process-box">
+                <h3><i class="fas fa-gamepad"></i> Game Ban Evading</h3>
+                <p class="process-text">
+                    I will teach you every single process of Ban Evading with proper working methods where Admins can't even catch you at all. Gain access to stealth bypassing techniques that keep you back in the action.
+                </p>
+            </div>
+
+            <div class="process-box" style="border-left-color: var(--secondary);">
+                <h3><i class="fas fa-comments"></i> Forum Ban Evading</h3>
+                <p class="process-text">
+                    I will teach you the proper process for Forum Ban Evading. Navigate the boards without the risk of detection. Admins won't even realize you are bypassing their restrictions.
+                </p>
+            </div>
+
+            <div style="padding: 10px; color: #555; font-size: 0.8rem; font-style: italic;">
+                *All methods include private guidance and 1-on-1 support.
+            </div>
+        </div>
+
+        <div class="price-panel">
+            <div class="currency-tabs">
+                <button class="tab-btn active" onclick="switchCurr('inr')">INR</button>
+                <button class="tab-btn" onclick="switchCurr('usd')">USD</button>
+            </div>
+
+            <div id="inr-box">
+                <div class="price-section-label">Game Evasion</div>
+                <div class="price-line"><span>Standard Method</span> <strong>Make Ticket</strong></div>
+                <div class="price-line"><span>Premium Method</span> <strong>Make Ticket</strong></div>
+
+                <div class="price-section-label">Forum Evasion</div>
+                <div class="price-line"><span>Standard Method</span> <strong>Make Ticket</strong></div>
+            </div>
+
+            <div id="usd-box" style="display:none;">
+                <div class="price-section-label">Game Evasion</div>
+                <div class="price-line"><span>Standard Method</span> <strong>Make Ticket</strong></div>
+                <div class="price-line"><span>Premium Method</span> <strong>Make Ticket</strong></div>
+
+                <div class="price-section-label">Forum Evasion</div>
+                <div class="price-line"><span>Standard Method</span> <strong>Make Ticket</strong></div>
+            </div>
+
+            <a href="https://discord.gg/hG6jnWSCtc" class="discord-btn" target="_blank">
+                <i class="fab fa-discord"></i> OPEN TICKET TO BUY
+            </a>
+         
+        </div>
+    </section>
+
+    <div class="payment-footer">
+   
+        <div class="methods">
+            <div><i class="fab fa-bitcoin"></i>Crypto</div>
+            <div><i class="fas fa-wallet"></i>Binance</div>
+            <div><i class="fas fa-mobile-alt"></i>UPI / Paytm</div>
+            <div><i class="fas fa-gift"></i>Gift Card</div>
+        </div>
+             <p style="margin-top: 40px; font-size: 0.7rem; color: #333; font-family: 'Orbitron';">
+        &copy; 2026 Victor's Store. All rights reserved.
+    
+   </p>
+    </div>
+
+    <script>
+        function switchCurr(type) {
+            const inr = document.getElementById('inr-box');
+            const usd = document.getElementById('usd-box');
+            const btns = document.querySelectorAll('.tab-btn');
+            
+            btns.forEach(b => b.classList.remove('active'));
+            
+            if(type === 'inr') {
+                inr.style.display = 'block';
+                usd.style.display = 'none';
+                btns[0].classList.add('active');
+            } else {
+                inr.style.display = 'none';
+                usd.style.display = 'block';
+                btns[1].classList.add('active');
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Victor's Store | Premium Grand RP Services</title>
+    <link rel="icon" href="animated-logo.gif" type="gif">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff0080;
+            --accent: #7000ff;
+            --dark: #050505;
+            --darker: #000;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top right, #1a1a2e, #0a0a0a);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- LOGO ANIMATION --- */
+        .logo-container {
+            position: fixed;
+            top: 15px;
+            left: 20px;
+            z-index: 1100;
+            width: 65px;
+            height: 65px;
+        }
+
+        .logo-circle {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%; /* Keeps it circular */
+            object-fit: cover;  /* Ensures the image doesn't stretch */
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.4); /* Keeps the neon glow */
+
+    }
+       
+        @keyframes pulse-rotate {
+            0% { transform: rotate(0deg) scale(1); box-shadow: 0 0 20px var(--primary); }
+            50% { transform: rotate(180deg) scale(1.1); box-shadow: 0 0 40px var(--secondary); }
+            100% { transform: rotate(360deg) scale(1); box-shadow: 0 0 20px var(--primary); }
+        }
+
+        /* --- NAVIGATION --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 15px 5%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            background: url('https://images.unsplash.com/photo-1614850523296-d8c1af93d400?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover;
+            background-blend-mode: overlay;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px rgba(0,255,136,0.3));
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 30px;
+            max-width: 700px;
+        }
+
+        /* --- CARDS & GRID --- */
+        .section { padding: 100px 8%; }
+        
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            transition: 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            background: rgba(0, 255, 136, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 255, 136, 0.1);
+        }
+
+        .card i {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .card h3 { font-family: 'Orbitron', sans-serif; margin-bottom: 15px; font-size: 1.2rem; }
+        .card p { font-size: 0.9rem; color: #888; }
+
+        /* --- SPECIAL SERVICES LIST --- */
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .service-tag {
+            background: #111;
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .service-tag:hover {
+            background: var(--primary);
+            color: black;
+        }
+
+        /* --- CTA BUTTONS --- */
+        .btn-main {
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            display: inline-block;
+            transition: 0.4s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-discord {
+            background: #5865F2;
+            color: white;
+            box-shadow: 0 5px 15px rgba(88, 101, 242, 0.4);
+        }
+
+        .btn-discord:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(88, 101, 242, 0.6);
+        }
+
+
+        /* --- REVEAL ANIMATION --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s all ease;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        footer {
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            margin-top: 50px;
+            color: #555;
+        }
+
+.leak-line {
+    margin-top: 25px; /* <-- gap from button */
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    position: relative;
+    display: inline-block;
+    color: #00ff88;
+
+    animation: glitchMain 2s infinite;
+}
+
+/* RGB glitch layers */
+.leak-line::before,
+.leak-line::after {
+    content: "All Leaks Provided by Victor Walker – The DAD of Grand RP";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    overflow: hidden;
+}
+
+.leak-line::before {
+    color: #ff0080;
+    z-index: -1;
+    animation: glitchTop 2s infinite;
+}
+
+.leak-line::after {
+    color: #00ffff;
+    z-index: -2;
+    animation: glitchBottom 2s infinite;
+}
+
+/* Main flicker */
+@keyframes glitchMain {
+    0% { text-shadow: 0 0 5px #00ff88; }
+    20% { text-shadow: 2px 0 #ff0080, -2px 0 #00ffff; }
+    40% { text-shadow: -2px 0 #ff0080, 2px 0 #00ffff; }
+    60% { text-shadow: 0 0 15px #00ff88; }
+    80% { text-shadow: 2px 2px #ff0080, -2px -2px #00ffff; }
+    100% { text-shadow: 0 0 5px #00ff88; }
+}
+
+/* Glitch slice effects */
+@keyframes glitchTop {
+    0% { clip-path: inset(0 0 80% 0); transform: translate(0); }
+    20% { clip-path: inset(0 0 60% 0); transform: translate(-2px, -2px); }
+    40% { clip-path: inset(0 0 70% 0); transform: translate(2px, 2px); }
+    60% { clip-path: inset(0 0 50% 0); transform: translate(-1px, 1px); }
+    80% { clip-path: inset(0 0 65% 0); transform: translate(1px, -1px); }
+    100% { clip-path: inset(0 0 80% 0); transform: translate(0); }
+}
+
+@keyframes glitchBottom {
+    0% { clip-path: inset(80% 0 0 0); transform: translate(0); }
+    20% { clip-path: inset(60% 0 0 0); transform: translate(2px, 2px); }
+    40% { clip-path: inset(70% 0 0 0); transform: translate(-2px, -2px); }
+    60% { clip-path: inset(50% 0 0 0); transform: translate(1px, -1px); }
+    80% { clip-path: inset(65% 0 0 0); transform: translate(-1px, 1px); }
+    100% { clip-path: inset(80% 0 0 0); transform: translate(0); }
+}
+
+/* Animated neon underline */
+.leak-line span {
+    position: relative;
+}
+
+.leak-line span::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00ff88, #ff0080, transparent);
+    background-size: 200%;
+    animation: underlineMove 2s linear infinite;
+}
+
+@keyframes underlineMove {
+    0% { background-position: -100%; }
+    100% { background-position: 100%; }
+}
+
+.service-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 16px 28px; /* BIGGER SIZE */
+    border-radius: 14px;
+
+    background: rgba(15,15,15,0.95);
+    border: 1px solid rgba(255,255,255,0.08);
+
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem; /* bigger text */
+    letter-spacing: 1.5px;
+
+    color: #ccc;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: all 0.25s ease;
+    position: relative;
+}
+
+/* ICON BIGGER */
+.service-tag i {
+    font-size: 1.1rem;
+    color: #aaa;
+    transition: 0.25s;
+}
+
+/* HOVER = STRONGER */
+.service-tag:hover {
+    color: #00ff88;
+    border-color: rgba(0,255,136,0.5);
+    background: rgba(0,255,136,0.08);
+
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,255,136,0.15);
+}
+
+/* ICON GLOW */
+.service-tag:hover i {
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88;
+}
+
+/* UNDERLINE STRONGER */
+.service-tag::after {
+    content: "";
+    position: absolute;
+    bottom: -4px;
+    left: 50%;
+    width: 0%;
+    height: 2px;
+    background: #00ff88;
+    transition: 0.3s;
+    transform: translateX(-50%);
+}
+
+.service-tag:hover::after {
+    width: 70%;
+}
+
+
+        
+    </style>
+</head>
+
+<body>
+
+
+    <div class="logo-container">
+        <img src="animated-logo.gif" class="logo-circle" alt="Victor's Store Logo">
+    </div>
+
+    <nav class="navbar">
+        <div style="width: 80px;"></div> <ul class="nav-links">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="#leaks">LEAKS</a></li>
+            <li><a href="#grandrp">GRAND RP</a></li>
+            <li><a href="#cheats">CHEATS</a></li>
+            <li><a href="#accounts">ACCOUNTS</a></li>
+        </ul>
+        <a href="https://discord.gg/hG6jnWSCtc" class="btn-main btn-discord" target="_blank">
+            <i class="fab fa-discord"></i> JOIN
+        </a>
+        
+    </nav>
+
+    
+
+    <section class="hero" id="home">
+        <h1 class="reveal">VICTOR'S STORE</h1>
+        <p class="reveal">The #1 Destination for Grand RP Admin Leaks, Undetected Cheats, and Discord Account Services.</p>
+        <div class="reveal">
+            <a href="https://discord.gg/hG6jnWSCtc" class="btn-main btn-discord">
+                <i class="fab fa-discord"></i> ENTER DISCORD SERVER
+            </a>    
+        </div>
+   <div class="leak-line">
+    <span>All Leaks Provided by Victor Walker – The DAD of Grand RP</span>
+</div>
+    </section>
+
+    <section class="section" id="leaks">
+        <h2 class="section-title reveal">🔥  Leaks</h2>
+        <div class="grid">
+<a href="admin-leaks.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <i class="fas fa-user-shield card-icon"></i>
+        <h3>Admin Info</h3>
+        <p>Complete admin information leaks for Grand RP servers.</p>
+    </div>
+</a>
+
+<a href="admin-panel.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <i class="fas fa-terminal"></i>
+        <h3>Admin Panel</h3>
+        <p>Leaking Admin Pannel in our Store by Victor Walker.</p>
+    </div>
+</a>
+
+<a href="admin-ss.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <i class="fas fa-camera"></i>
+        <h3>Admin In-Game SS</h3>
+        <p>Visual proof and screenshots of Admins Side.</p>
+    </div>
+</a>
+           
+    <a href="pc-check.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <i class="fas fa-search"></i>
+        <h3>PC Check Leak</h3>
+        <p>See exactly what admins look for during checks.</p>
+    </div>
+</a>      
+     
+        </div>
+    </section>
+
+   <section class="section" id="grandrp" style="background: rgba(255,255,255,0.02);">
+    
+    <h2 class="section-title reveal">💰 Grand RP Services</h2>
+
+    <div class="services-list reveal">
+        
+        <a href="server-money.html" class="service-tag">
+            <i class="fas fa-wallet"></i> Server Money
+        </a>
+
+        <a href="old-ids.html" class="service-tag">
+            <i class="fas fa-id-badge"></i> Grand RP IDs
+        </a>
+
+        <a href="battlepass.html" class="service-tag">
+            <i class="fas fa-star"></i> Battlepass
+        </a>
+
+        <a href="leader-info.html" class="service-tag">
+            <i class="fas fa-question-circle"></i> Leader Questions
+        </a>
+
+        <a href="admin-info.html" class="service-tag">
+            <i class="fas fa-user-shield"></i> Admin Questions
+        </a>
+
+    </div>
+
+</section>
+    <section class="section" id="cheats">
+        <h2 class="section-title reveal">⚡ Cheats & Evasion</h2>
+        <div class="grid">
+
+            <a href="elite-cheats.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <i class="fas fa-microchip card-icon"></i>
+        <h3>Victor Cheats</h3>
+        <p>1337. Vanish. Triggerbot. Never Catchable. The ultimate Cheats. Trust us.
+        </p>
+    </div>
+</a>
+          
+            <a href="ban-evading.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card">
+        <i class="fas fa-ghost card-icon"></i>
+        <h3>Ban Evading</h3>
+        <p>Advanced Spoofer and Forum & Game Ban Evasion techniques.</p>
+    </div>
+</a>
+        
+            <a href="ip-unban.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card"> <i class="fas fa-unlock-alt card-icon"></i>
+        <h3>Paid IP Unban</h3>
+        <p>Removal of IP bans for all servers (EN1 , EN2 , EN3) by safe techniques and safe methods.</p>
+    </div>
+</a>
+
+    </section>
+
+    <section class="section" id="accounts">
+        <h2 class="section-title reveal">🎮 Accounts & Giveaways</h2>
+        <div class="grid">
+
+        <a href="gta-accounts.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card reveal"> <i class="fab fa-steam"></i>
+        <h3>GTA 5 Accounts</h3>
+        <p>Steam & Epic Games aged accounts with high stats.</p>
+    </div>
+</a>
+
+            <a href="discord-services.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <div class="card reveal"> <i class="fab fa-discord"></i>
+        <h3>Discord Services</h3>
+        <p>Aged Accounts, Nitro IDs, and Server Boosting.</p>
+    </div>
+</a>
+   
+            <div class="card reveal">
+                <i class="fas fa-gift"></i>
+                <h3>Giveaways</h3>
+                <p>Weekly Nitro and Money giveaways in our server.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Victor's Store. All rights reserved.</p>
+    
+    </footer>
+
+    <script>
+        // Scroll Reveal Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", reveal);
+        // Initial check
+        reveal();
+    </script>
+</body>
+</html>

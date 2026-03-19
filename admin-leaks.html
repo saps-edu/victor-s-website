@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Database | Victor's Store</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+      <link rel="icon" href="animated-logo.gif" type="gif">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+
+           /* Header Links */
+        .back-nav { padding: 20px 0; }
+        .back-link {
+            color: var(--primary) !important;
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        
+        .back-link:hover {
+            text-shadow: 0 0 10px var(--primary);
+        }
+        
+        :root {
+            --primary: #00ff88;
+            --secondary: #ff0080;
+            --dark: #050505;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        body {
+            background: var(--dark);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 50px 5%;
+            overflow-x: hidden;
+        }
+
+        /* Scanline Effect */
+        body::before {
+            content: " ";
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2rem, 5vw, 4rem);
+            background: linear-gradient(to right, var(--primary), #fff, var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-transform: uppercase;
+        }
+
+        /* Gallery Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .pic-container {
+            position: relative;
+            background: var(--glass);
+            border: 1px solid rgba(0, 255, 136, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+            cursor: zoom-in;
+            transition: 0.4s;
+        }
+
+        .pic-container:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .pic-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.8;
+            transition: 0.5s;
+        }
+
+        .pic-container:hover img {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+
+        /* Image Label */
+        .label {
+            position: absolute;
+            top: 10px; left: 10px;
+            background: rgba(0,0,0,0.8);
+            padding: 5px 10px;
+            font-family: 'Orbitron';
+            font-size: 0.6rem;
+            color: var(--primary);
+            border-left: 2px solid var(--primary);
+        }
+
+        /* Lightbox - Full Screen View */
+        .lightbox {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+        }
+
+        .lightbox img {
+            max-width: 90%;
+            max-height: 80%;
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 50px rgba(0, 255, 136, 0.3);
+        }
+
+        .close-lb {
+            position: absolute;
+            top: 30px; right: 40px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        
+    </style>
+</head>
+<body>
+
+  <div class="back-nav">
+        <a href="index.html" class="back-link"><i class="fas fa-chevron-left"></i> Return to Main Store</a>
+    </div>
+
+    <div class="header">
+        <h1>Admin <span style="color:var(--primary)">Leaks</span></h1>
+        <p style="color: #666; font-family: 'Orbitron';">All the Leaks provided by <span> <strong> Victor Walker </strong></span></p>
+    </div>
+
+    <div class="grid" id="gallery">
+        <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_001.JPG</div>
+            <img src="leak-1.png" alt="Leak 1">
+        </div>
+        <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_002.JPG</div>
+            <img src="leak-2.jpg" alt="Leak 2">
+        </div>
+        <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_003.JPG</div>
+            <img src="leak-3.jpg"Leak 3">
+        </div>
+        <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_004.JPG</div>
+            <img src="leak-4.png" alt="Leak 4">
+        </div>
+        <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_005.JPG</div>
+            <img src="leak-5.jpg" alt="Leak 5">
+        </div>
+        <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-6.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-7.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-8.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-9.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-10.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-11.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-12.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-13.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-14.jpg" alt="Leak 6">
+        </div>
+         <div class="pic-container" onclick="openLightbox(this)">
+            <div class="label">FILE_006.JPG</div>
+            <img src="leak-15.jpg" alt="Leak 6">
+        </div>
+    </div>
+
+    <div class="lightbox" id="lb" onclick="closeLightbox()">
+        <span class="close-lb">&times;</span>
+        <img id="lb-img" src="">
+    </div>
+
+    <script>
+        function openLightbox(element) {
+            const imgSrc = element.querySelector('img').src;
+            document.getElementById('lb-img').src = imgSrc;
+            document.getElementById('lb').style.display = 'flex';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lb').style.display = 'none';
+        }
+
+        // Add keyboard 'Esc' to close
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "Escape") closeLightbox();
+        });
+    </script>
+
+    <footer style="margin-top: 80px; text-align: center; border-top: 1px solid #222; padding-top: 30px; color: #333;">
+        <p>&copy; 2026 Victor's Store. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
